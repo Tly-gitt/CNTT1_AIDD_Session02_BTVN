@@ -7,7 +7,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 | 1 | A | `d617794` | AcceptEdits | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff chỉ thêm thân hàm filterByStatus; test phần A qua; thử `' Done '` ra T3 và kiểm kết quả all là mảng mới |
 | 2 | B | `278e29a` | AcceptEdits | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Diff chỉ thay thân hàm countOverdueByAssignee; test phần B qua; thử 07/12 ra `{ Nam: 2, 'Chưa giao': 1 }`, 08/12 ra `{ Nam: 2, Linh: 1, 'Chưa giao': 1 }`, Date không hợp lệ ném thông báo đúng |
 | 3 | C | `7d0cebc` | AcceptEdits | `src/tasks.js` | tests 14, pass 12, fail 2 | Giữ | Diff chỉ thay thân hàm renameTask; test phần C qua; thử tiêu đề được trim, danh sách gốc không đổi, tiêu đề rỗng/quá 60 ký tự và mã T9 có thông báo đúng |
-| 4 | D | `5c692d2` | AcceptEdits | `src/tabs.js` | tests 14, pass 14, fail 0 | Giữ | Diff chỉ thay thân hàm renderTabs; test phần D qua; thử `ACTIVE` ra thẻ Đang làm trong ngoặc vuông, `Done` và giá trị không hợp lệ chọn Tất cả |
+| - | D | `5c692d2` | Không dùng agent | `src/tabs.js` | tests 14, pass 14, fail 0 | Giữ | Diff chỉ thay thân hàm renderTabs; test phần D qua; thử `ACTIVE` ra thẻ Đang làm trong ngoặc vuông, `Done` và giá trị không hợp lệ chọn Tất cả |
 
 ## Yêu cầu đã gửi
 
