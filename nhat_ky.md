@@ -7,6 +7,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 | 1 | A | `d617794` | AcceptEdits | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff chỉ thêm thân hàm filterByStatus; test phần A qua; thử `' Done '` ra T3 và kiểm kết quả all là mảng mới |
 | 2 | B | `278e29a` | AcceptEdits | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Diff chỉ thay thân hàm countOverdueByAssignee; test phần B qua; thử 07/12 ra `{ Nam: 2, 'Chưa giao': 1 }`, 08/12 ra `{ Nam: 2, Linh: 1, 'Chưa giao': 1 }`, Date không hợp lệ ném thông báo đúng |
 | 3 | C | `7d0cebc` | AcceptEdits | `src/tasks.js` | tests 14, pass 12, fail 2 | Giữ | Diff chỉ thay thân hàm renameTask; test phần C qua; thử tiêu đề được trim, danh sách gốc không đổi, tiêu đề rỗng/quá 60 ký tự và mã T9 có thông báo đúng |
+| 4 | D | `5c692d2` | AcceptEdits | `src/tabs.js` | tests 14, pass 14, fail 0 | Giữ | Diff chỉ thay thân hàm renderTabs; test phần D qua; thử `ACTIVE` ra thẻ Đang làm trong ngoặc vuông, `Done` và giá trị không hợp lệ chọn Tất cả |
 
 ## Yêu cầu đã gửi
 
@@ -26,3 +27,8 @@ Hàm `countOverdueByAssignee(tasks, now)` trả một đối tượng: khóa là
 Trong `todo-sprint`, chỉ sửa `src/tasks.js`.
 
 Hàm `renameTask(list, id, newTitle)` trả danh sách mới, trong đó việc có mã `id` mang tiêu đề mới đã bỏ khoảng trắng hai đầu; các trường khác của việc đó và các việc khác giữ nguyên. Nếu `newTitle` không phải chuỗi hoặc rỗng sau khi bỏ khoảng trắng thì ném `Error` với thông báo `Tiêu đề phải là chuỗi khác rỗng`. Nếu dài hơn 60 ký tự sau khi bỏ khoảng trắng thì ném `Error` với thông báo `Tiêu đề tối đa 60 ký tự`. Nếu không có việc mã `id` thì ném `Error` với thông báo `Không có việc <id>`. Danh sách gốc vẫn không đổi.
+
+### Lượt 4
+Trong `todo-sprint`, chỉ sửa `src/tabs.js`.
+
+Hàm `renderTabs(tasks, current)` trả một chuỗi gồm ba thẻ theo thứ tự Tất cả, Đang làm, Đã xong; mỗi thẻ có số việc trong ngoặc tròn; giữa hai thẻ là ` · `. Thẻ đang chọn đặt trong ngoặc vuông. `current` hiểu như `status` của phần A: bỏ khoảng trắng hai đầu, không phân biệt chữ hoa thường, giá trị khác `all`, `active`, `done` thì chọn Tất cả. Một việc đã xong khi và chỉ khi `done === true`.
